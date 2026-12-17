@@ -158,7 +158,7 @@ function render() {
        ? `<div class="panel">${state.feeds.map((f) => `<div class="row feed"><div>${mark(f.source)} <strong>${state.reviews.filter((r) => r.source === f.source).length} reviews</strong><p>Last sync · ${new Date(f.lastSync).toLocaleString()}</p></div><button class="outline" data-act="toggle" data-id="${f.source}">${f.online ? "Simulate outage" : "Reconnect"}</button></div>`).join("")}</div><p class="help">Sync adds each new review once. An offline source keeps its last successful snapshot. ${state.interval ? "Automatic sync every " + state.interval + " min. Reload to see changes." : "Automatic sync is off."}</p>`
        : `<div class="grid">${featured.map(card).join("") || '<p class="empty">No featured reviews. Bookmark one in Reviews.</p>'}</div>`
  }
- <footer>Synthetic demo feeds · Local storage<button data-act="reset">Reset demo</button></footer></main>`;
+ <footer>Synthetic demo feeds<button data-act="reset">Reset demo</button></footer></main>`;
   if (tab === "Reviews") {
     list();
     el("search").oninput = (e) => {

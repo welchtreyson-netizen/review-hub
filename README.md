@@ -1,5 +1,9 @@
 # Review Hub
 
+[Try the interactive demo](https://treysonwelch.com/demos/review-hub/) · [All demos](https://treysonwelch.com/demos/)
+
+> Independent portfolio project with synthetic data. All reviews are fictional. The demo uses simulated feeds and rating rules. AI summaries require a local installation. Hosted changes stay in memory and reset on reload.
+
 Bring customer feedback from several storefronts into one searchable inbox. Review Hub keeps the last successful snapshot when a source goes offline, lets an operator choose reviews for a showcase, and exports a self-contained HTML page.
 
 ![Review inbox with a rating distribution, six-month history and bookmarked reviews](docs/overview.png)
@@ -75,3 +79,14 @@ After restarting the app, select **Digest → Generate summary**. The [adapter](
 ## Limits and next steps
 
 The three providers simulate ingestion without network credentials. A real connector would need provider permission, pagination, rate-limit handling, edits, deletions and display rights. The UI filters the full collection in memory. Larger catalogs would benefit from server-side search and pagination. The exported showcase is a static snapshot.
+
+## Build the hosted demo
+
+After installing dependencies and Playwright Chromium, run these commands from the project root.
+
+```sh
+npm run build:demo
+npm run test:demo
+```
+
+Serve the contents of `dist/` from a static HTTP server. The browser runs the application's domain logic against a temporary SQLite database via sql.js. Serve `.wasm` files as `application/wasm`. The browser test exercises the build under a nested URL and checks for unexpected network requests. Use fictional examples only. Files you download remain on your device after a reset.
